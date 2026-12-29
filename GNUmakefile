@@ -96,4 +96,14 @@ help:
 	@echo "  setup                   - Install dev dependencies and activate git aliases"
 	@echo "  help                    - Show this help message"
 
-.PHONY: verify install build test fmt lint clean run generate update_terraformrc setup help
+# website/: frontmatter, links, sidebar and light and dark diagrams.
+docs-check:
+	node scripts/ci/check-site.mjs
+	python3 scripts/diagrams.py check
+
+# website/diagrams/*.drawio: writes the light page from the dark one and exports both as SVG.
+# Needs the draw.io desktop application; docs-check does not.
+diagrams:
+	python3 scripts/diagrams.py export
+
+.PHONY: docs-check diagrams verify install build test fmt lint clean run generate update_terraformrc setup help

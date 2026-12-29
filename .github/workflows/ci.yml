@@ -81,6 +81,8 @@ jobs:
             echo "::error::Run 'make generate' and commit the result."
             exit 1
           }
+      - name: The guides and diagrams are sound
+        run: make docs-check
 
   terraform:
     name: Acceptance (Terraform ${{ matrix.version }})
