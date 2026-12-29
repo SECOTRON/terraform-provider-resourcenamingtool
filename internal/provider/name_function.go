@@ -35,10 +35,12 @@ func (nameFunction) Definition(_ context.Context, _ function.DefinitionRequest, 
 		MarkdownDescription: nameDescription,
 		Parameters: []function.Parameter{function.DynamicParameter{
 			Name:                "context",
+			AllowNullValue:      true,
 			MarkdownDescription: "A layer, usually `data.resourcenamingtool_context.<name>.value`.",
 		}},
 		VariadicParameter: function.DynamicParameter{
 			Name:                "overrides",
+			AllowNullValue:      true,
 			MarkdownDescription: "Layers that replace keys of the context.",
 		},
 		Return: function.StringReturn{},

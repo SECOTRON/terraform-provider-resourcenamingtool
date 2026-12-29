@@ -49,3 +49,9 @@ output "development_name" {
   )
 }
 ```
+
+## Read the context in the root module
+
+Do not put the data source under a `depends_on`, on itself or on its module. Names then become
+`(known after apply)` whenever the dependency changes, and resources can be planned for replacement. Read it in the
+root module and pass `value` to child modules.

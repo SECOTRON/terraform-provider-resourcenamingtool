@@ -115,7 +115,7 @@ func settingsLayer(model providerModel) (naming.Layer, error) {
 		}
 	}
 	for name, value := range model.Components.Elements() {
-		if name == resourceTypeKey || name == patternsKey {
+		if name == resourceTypeKey || name == patternsKey || name == "components" {
 			return layer, fmt.Errorf("component name %q is reserved", name)
 		}
 		if value.IsNull() {

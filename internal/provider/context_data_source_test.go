@@ -82,6 +82,13 @@ provider "resourcenamingtool" {
   }
 }
 `, `(?s)resource_type.*reserved`},
+		"component named components": {`
+provider "resourcenamingtool" {
+  components = {
+    components = { fullname = "a" }
+  }
+}
+`, `(?s)components.*reserved`},
 	}
 	for name, tc := range tests {
 		t.Run(name, func(t *testing.T) {

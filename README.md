@@ -60,6 +60,9 @@ Terraform calls provider functions without provider configuration, so the provid
 `resourcenamingtool_context` data source and passed to the function. A layer can also be written by hand or passed
 to a child module; see [examples/child-module](examples/child-module).
 
+Do not put the data source under a `depends_on`, on itself or on its module: names then become unknown during
+plan and resources can be planned for replacement. Read it in the root module and pass `value` down.
+
 ## Documentation
 
 - [Registry documentation](https://registry.terraform.io/providers/secotron/resourcenamingtool/latest/docs)
