@@ -21,10 +21,15 @@ provider "resourcenamingtool" {
 
 data "resourcenamingtool_context" "this" {}
 
+# Name the context once and reuse it in every call.
+locals {
+  naming = data.resourcenamingtool_context.this.value
+}
+
 output "resource_group_name" {
   # rg-payroll-prd-we
   value = provider::resourcenamingtool::generate_resource_name(
-    data.resourcenamingtool_context.this.value,
+    local.naming,
     { resource_type = "azurerm_resource_group" },
   )
 }
@@ -32,7 +37,7 @@ output "resource_group_name" {
 output "development_name" {
   # rg-payroll-dev-we-01
   value = provider::resourcenamingtool::generate_resource_name(
-    data.resourcenamingtool_context.this.value,
+    local.naming,
     {
       resource_type = "azurerm_resource_group"
       environment   = { fullname = "development", shortcode = "dev" }
