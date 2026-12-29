@@ -1,0 +1,54 @@
+diff --git a/.github/workflows/deploy.yml b/.github/workflows/deploy.yml
+index 11b944e..165e23c 100644
+--- a/.github/workflows/deploy.yml
++++ b/.github/workflows/deploy.yml
+@@ -41,6 +41,14 @@ jobs:
+           path: products/ksp
+           sparse-checkout: docs
+           persist-credentials: false
++      - name: Resource Naming Tool docs
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          repository: SECOTRON/terraform-provider-resourcenamingtool
++          ref: main
++          path: products/naming
++          sparse-checkout: website
++          persist-credentials: false
+       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+           node-version: 24
+diff --git a/products.json b/products.json
+index 8f81273..4fbed08 100644
+--- a/products.json
++++ b/products.json
+@@ -7,5 +7,14 @@
+     "ref": "main",
+     "docs": "docs",
+     "icon": "seti:lock"
++  },
++  {
++    "id": "naming",
++    "label": "Resource Naming Tool",
++    "description": "Terraform and OpenTofu provider that generates uniform resource names from patterns and components.",
++    "repo": "SECOTRON/terraform-provider-resourcenamingtool",
++    "ref": "main",
++    "docs": "website",
++    "icon": "seti:hcl"
+   }
+ ]
+diff --git a/src/content/docs/index.mdx b/src/content/docs/index.mdx
+index 1cf43b4..d962904 100644
+--- a/src/content/docs/index.mdx
++++ b/src/content/docs/index.mdx
+@@ -24,6 +24,11 @@ import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+     description="A Windows CNG Key Storage Provider that keeps private keys in Azure Key Vault: AD CS certificate authorities, Online Responder, AD FS and more sign without the key ever leaving Key Vault."
+     href="/ksp/"
+   />
++  <LinkCard
++    title="Resource Naming Tool"
++    description="Uniform resource names for Terraform and OpenTofu, from patterns and components."
++    href="/naming/"
++  />
+ </CardGrid>
+ 
+ ## Popular
