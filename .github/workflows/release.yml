@@ -38,6 +38,8 @@ jobs:
     needs: release-please
     if: needs.release-please.outputs.release_created == 'true'
     runs-on: ubuntu-latest
+    # Holds GPG_PRIVATE_KEY and GPG_PASSPHRASE; only main may use it.
+    environment: release-signing
     permissions:
       contents: write
       id-token: write
@@ -61,7 +63,7 @@ jobs:
           fingerprint: ${{ vars.GPG_FINGERPRINT }}
       - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
-          version: ~> v2
+          version: v2.20.7
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ github.token }}
