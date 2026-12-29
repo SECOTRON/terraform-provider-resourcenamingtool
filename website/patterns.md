@@ -15,7 +15,8 @@ The context and every override are a layer: a flat object.
 
 A later component replaces the earlier one as a whole. `environment = "dev"` therefore has no `shortcode`.
 `patterns` merge by resource type, and a null key is ignored. Component names are free: a key that no pattern uses
-has no effect.
+has no effect. An argument cannot be `null`: pass `{}` to add nothing, for example
+`coalesce(var.overrides, {})`.
 
 ## Patterns
 

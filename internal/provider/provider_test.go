@@ -124,11 +124,19 @@ func TestAccName_errorNamesTheProblem(t *testing.T) {
 	})
 }
 
+// A null argument must fail loudly on both tools, never give a null name.
 func TestAccName_nullOverride(t *testing.T) {
-	runName(t, defaults+`
+	resource.Test(t, resource.TestCase{
+		TerraformVersionChecks:   []tfversion.TerraformVersionCheck{tfversion.SkipBelow(tfversion.Version1_8_0)},
+		ProtoV6ProviderFactories: factories(),
+		Steps: []resource.TestStep{{
+			Config: defaults + `
 variable "extra" {
   type    = map(string)
   default = null
 }
-`+outputName(`data.resourcenamingtool_context.this.value, var.extra, null`), "rg-payroll-prd-we")
+` + outputName(`data.resourcenamingtool_context.this.value, var.extra`),
+			ExpectError: regexp.MustCompile(`must\s+not\s+be\s+null`),
+		}},
+	})
 }
