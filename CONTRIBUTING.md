@@ -43,7 +43,7 @@ Repository settings needed:
 
 ```bash
 make test      # unit tests (TF_ACC=0)
-make testacc   # acceptance tests (TF_ACC=1, requires Terraform)
+make testacc   # acceptance tests (TF_ACC=1, requires Terraform or OpenTofu)
 make lint      # golangci-lint
 make generate  # regenerate docs — commit the result
 ```

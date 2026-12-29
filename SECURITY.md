@@ -11,7 +11,7 @@
 
 Please **do not open a public issue** for a security problem. Either:
 
-- use GitHub's [private vulnerability reporting](https://github.com/thomasgeens/terraform-provider-resourcenamingtool/security/advisories/new), or
+- use GitHub's [private vulnerability reporting](https://github.com/SECOTRON/terraform-provider-resourcenamingtool/security/advisories/new), or
 - email [thomas@geens.be](mailto:thomas@geens.be).
 
 Please include:

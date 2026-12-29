@@ -29,7 +29,7 @@ func main() {
 	opts := providerserver.ServeOpts{
 		// Also update the tfplugindocs generate command to either remove the
 		// -provider-name flag or set its value to the updated provider name.
-		Address: "registry.terraform.io/thomasgeens/resourcenamingtool",
+		Address: "registry.terraform.io/secotron/resourcenamingtool",
 		Debug:   debug,
 	}
 
