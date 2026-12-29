@@ -1,0 +1,10 @@
+{
+  "label": "Resource Naming Tool",
+  "items": [
+    "index",
+    "quickstart",
+    "patterns",
+    "built-in-patterns",
+    "upgrade-v2"
+  ]
+}
