@@ -114,7 +114,7 @@ jobs:
         with:
           terraform_version: ${{ matrix.version }}
           terraform_wrapper: false
-      - run: go test -v -cover ./internal/provider/
+      - run: go test -v -cover ./...
         env:
           TF_ACC: "1"
 
@@ -139,7 +139,7 @@ jobs:
           tofu_version: ${{ matrix.version }}
           tofu_wrapper: false
       - run: |
-          TF_ACC_TERRAFORM_PATH="$(command -v tofu)" go test -v -cover ./internal/provider/
+          TF_ACC_TERRAFORM_PATH="$(command -v tofu)" go test -v -cover ./...
         env:
           TF_ACC: "1"
           TF_ACC_PROVIDER_HOST: registry.opentofu.org
