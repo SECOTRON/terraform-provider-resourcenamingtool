@@ -6,6 +6,9 @@ description: Move from thomasgeens/resourcenamingtool 1.x to 2.0.
 **Compare names before you apply.** A changed name can force Terraform to replace a resource. Keep the 1.x
 outputs, upgrade on a branch, and check that `plan` shows no replacements you did not intend.
 
+![Upgrading from 1.x: change the source, run state replace-provider and init, change the configuration and patterns, then run plan. If plan shows a replacement, set shortcode and char to the values your names have today and plan again. Apply only when no unintended replacement is left.](../diagrams/upgrade.light.svg#gh-light-mode-only)
+![Upgrading from 1.x: change the source, run state replace-provider and init, change the configuration and patterns, then run plan. If plan shows a replacement, set shortcode and char to the values your names have today and plan again. Apply only when no unintended replacement is left.](../diagrams/upgrade.dark.svg#gh-dark-mode-only)
+
 ## 1. Change the source
 
 ```hcl

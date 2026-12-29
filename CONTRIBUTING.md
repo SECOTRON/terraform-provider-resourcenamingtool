@@ -39,6 +39,21 @@ Repository settings needed:
 - secret `RELEASE_TOKEN`: a fine-grained token for this repository with contents and pull request write access. Without it the release PR does not trigger CI.
 - the rulesets in [`.github/rulesets/`](.github/rulesets)
 
+## Guides and diagrams
+
+The guides in `website/` follow the other products on docs.secotron.eu. Keep a page short: one sentence, a diagram if
+there is a flow or a decision, one example, then a table. Attributes are described in the generated reference, not here.
+
+A diagram is one `website/diagrams/<name>.drawio`. Draw only its `dark` page, in the colours listed in
+`scripts/diagrams.py`, then run `make diagrams` and show both versions:
+
+```md
+![What the diagram says](../diagrams/<name>.light.svg#gh-light-mode-only)
+![What the diagram says](../diagrams/<name>.dark.svg#gh-dark-mode-only)
+```
+
+`make docs-check` verifies the pages and the diagrams; CI runs it.
+
 ## Running tests
 
 ```bash

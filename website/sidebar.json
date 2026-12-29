@@ -1,10 +1,18 @@
 {
   "label": "Resource Naming Tool",
   "items": [
-    "index",
-    "quickstart",
-    "patterns",
-    "built-in-patterns",
-    "upgrade-v2"
+    {
+      "label": "Get started",
+      "items": [
+        { "label": "Overview", "slug": "index" },
+        "get-started/install",
+        "get-started/quickstart"
+      ]
+    },
+    { "label": "Concepts", "items": ["concepts/patterns"] },
+    {
+      "label": "Reference",
+      "items": ["reference/built-in-patterns", "reference/upgrade-v2"]
+    }
   ]
 }

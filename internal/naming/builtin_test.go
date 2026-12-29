@@ -34,7 +34,7 @@ func TestBuiltins(t *testing.T) {
 	}
 
 	guides := map[string]string{}
-	for _, path := range []string{"../../templates/guides/built-in-patterns.md", "../../website/built-in-patterns.md"} {
+	for _, path := range []string{"../../templates/guides/built-in-patterns.md", "../../website/reference/built-in-patterns.md"} {
 		content, err := os.ReadFile(path)
 		if err != nil {
 			t.Fatal(err)
