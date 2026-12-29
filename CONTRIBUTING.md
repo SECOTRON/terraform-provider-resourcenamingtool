@@ -35,7 +35,7 @@ For a pre-release, add a `Release-As: 2.0.0-beta.1` footer to a commit on `main`
 
 Repository settings needed:
 
-- secrets `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE`, variable `GPG_FINGERPRINT`
+- secrets `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE` in the `release-signing` environment (only `main` may use it), variable `GPG_FINGERPRINT`
 - secret `RELEASE_TOKEN`: a fine-grained token for this repository with contents and pull request write access. Without it the release PR does not trigger CI.
 - the rulesets in [`.github/rulesets/`](.github/rulesets)
 
