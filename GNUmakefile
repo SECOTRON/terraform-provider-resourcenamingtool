@@ -1,6 +1,6 @@
 # Variables
 BINARY_NAME = terraform-provider-resourcenamingtool
-AUTHOR_SLUG = "thomasgeens"
+AUTHOR_SLUG = "secotron"
 REGISTRY_NAME = "registry.terraform.io"
 GO_FILES = $(shell find . -type f -name '*.go')
 GOBIN = "$(shell go env GOPATH)/bin"
@@ -32,25 +32,12 @@ update_terraformrc:
 # Run unit tests
 test:
 	@echo "Running unit tests..."
-	TF_ACC=0 go test ./internal/provider/... -v
+	TF_ACC=0 go test ./... -v
 
-# # Run acceptance tests (requires TF_ACC=1)
+# Run acceptance and end-to-end tests (requires Terraform or OpenTofu)
 testacc:
 	@echo "Running acceptance tests..."
-	TF_ACC=1 go test ./internal/provider/... -v
-
-# Run specific unit tests
-test_provider:
-	@echo "Running provider unit tests..."; \
-	TF_ACC=0 go test ./internal/provider -run=TestProvider -v
-
-test_datasource:
-	@echo "Running datasource unit tests..."; \
-	TF_ACC=0 go test ./internal/provider -run=TestAccProviderStatusDataSource -v
-
-test_function:
-	@echo "Running function unit tests..."; \
-	TF_ACC=0 go test ./internal/provider -run=TestGenerateResourceNameFunction -v
+	TF_ACC=1 go test ./... -v
 
 # Format code
 fmt:
@@ -109,4 +96,4 @@ help:
 	@echo "  setup                   - Install dev dependencies and activate git aliases"
 	@echo "  help                    - Show this help message"
 
-.PHONY: verify install build test test_provider test_datasource test_function fmt lint clean run generate update_terraformrc setup help
+.PHONY: verify install build test fmt lint clean run generate update_terraformrc setup help

@@ -1,101 +1,74 @@
 # terraform-provider-resourcenamingtool
 
-[![CI](https://github.com/thomasgeens/terraform-provider-resourcenamingtool/actions/workflows/ci.yml/badge.svg)](https://github.com/thomasgeens/terraform-provider-resourcenamingtool/actions/workflows/ci.yml)
-[![Registry](https://img.shields.io/badge/Terraform_Registry-thomasgeens%2Fresourcenamingtool-blueviolet)](https://registry.terraform.io/providers/thomasgeens/resourcenamingtool/latest)
+[![CI](https://github.com/SECOTRON/terraform-provider-resourcenamingtool/actions/workflows/ci.yml/badge.svg)](https://github.com/SECOTRON/terraform-provider-resourcenamingtool/actions/workflows/ci.yml)
+[![Registry](https://img.shields.io/badge/Terraform_Registry-secotron%2Fresourcenamingtool-blueviolet)](https://registry.terraform.io/providers/secotron/resourcenamingtool/latest)
 
-Terraform provider that generates consistent, cloud-compliant resource names following Microsoft CAF, AWS WAF, and GCP naming conventions.
-
-> **This provider is moving.** Version 2 will be published as `secotron/resourcenamingtool` from the `SECOTRON/terraform-provider-resourcenamingtool` repository. It is not available yet. Version 1 stays here under `thomasgeens/resourcenamingtool`.
+Terraform and OpenTofu provider that generates uniform resource names from patterns and components, with built-in patterns for common Azure, AWS and Google Cloud resources.
 
 ## Requirements
 
-- Terraform >= 1.8.0 (required for [Provider Functions](https://developer.hashicorp.com/terraform/plugin/framework/functions))
+Terraform or OpenTofu 1.8 or later (provider functions).
 
-## Installation
+## Usage
 
 ```hcl
 terraform {
   required_version = ">= 1.8.0"
   required_providers {
     resourcenamingtool = {
-      source  = "thomasgeens/resourcenamingtool"
-      version = "~> 1.0"
+      source  = "secotron/resourcenamingtool"
+      version = "~> 2.0"
     }
   }
 }
-```
 
-## Quick Start
-
-```hcl
 provider "resourcenamingtool" {
-  default_environment = {
-    fullname  = "production"
-    shortcode = "prod"
-    char      = "p"
+  components = {
+    basename    = { fullname = "payroll" }
+    environment = { fullname = "production", shortcode = "prd", char = "p" }
+    region      = { fullname = "westeurope", shortcode = "we", char = "w" }
   }
-  default_region = {
-    fullname  = "westeurope"
-    shortcode = "we"
-    char      = "w"
-  }
-  default_basename = {
-    fullname  = "myapp"
-    shortcode = "app"
-    char      = "a"
-  }
-  additional_naming_patterns = {
-    "azurerm_resource_group"   = "rg-{basename}-{environment:short}-{region:short}"
-    "azurerm_storage_account"  = "{basename}{environment:char}{region:char}{instance}"
+  patterns = {
+    "azurerm_resource_group" = "rg-{basename}-{environment:short}-{region:short}[-{instance}]"
   }
 }
 
-# Required: loads provider config during ValidateConfig
-data "resourcenamingtool_status" "init" {}
+data "resourcenamingtool_context" "this" {}
 
 output "resource_group_name" {
-  value = provider::resourcenamingtool::generate_resource_name([{
-    resource_type = { fullname = "azurerm_resource_group" }
-  }])
-  # → "rg-myapp-prod-we"
+  # rg-payroll-prd-we
+  value = provider::resourcenamingtool::generate_resource_name(
+    data.resourcenamingtool_context.this.value,
+    { resource_type = "azurerm_resource_group" },
+  )
 }
 
-output "storage_account_name" {
-  value = provider::resourcenamingtool::generate_resource_name([{
-    resource_type = { fullname = "azurerm_storage_account" }
-    additional_components = {
-      "instance.fullname"  = "001"
-      "instance.shortcode" = "01"
-      "instance.char"      = "1"
-    }
-  }])
-  # → "myapppw1"
+output "development_name" {
+  # rg-payroll-dev-we-01
+  value = provider::resourcenamingtool::generate_resource_name(
+    data.resourcenamingtool_context.this.value,
+    {
+      resource_type = "azurerm_resource_group"
+      environment   = { fullname = "development", shortcode = "dev" }
+      instance      = "01"
+    },
+  )
 }
 ```
 
-> **Note:** The `data "resourcenamingtool_status" "init" {}` block is required to ensure the provider configuration is loaded during the `ValidateConfig` RPC. Add it once in your `provider.tf`.
+Terraform calls provider functions without provider configuration, so the provider block is read by the
+`resourcenamingtool_context` data source and passed to the function. A layer can also be written by hand or passed
+to a child module; see [examples/child-module](examples/child-module).
 
 ## Documentation
 
-Full schema, component reference, and cloud-provider examples:
-[registry.terraform.io/providers/thomasgeens/resourcenamingtool](https://registry.terraform.io/providers/thomasgeens/resourcenamingtool/latest/docs)
+- [Registry documentation](https://registry.terraform.io/providers/secotron/resourcenamingtool/latest/docs)
+- [Built-in patterns](docs/guides/built-in-patterns.md)
+- [Upgrading from 1.x](docs/guides/upgrade-v2.md)
 
 ## Pre-release versions
 
-Pre-release builds (for example `2.0.0-beta.1`) are published to the Terraform Registry for early testing. Open-ended constraints like `~> 1.0` never select them — you must pin the exact version:
-
-```hcl
-terraform {
-  required_providers {
-    resourcenamingtool = {
-      source  = "thomasgeens/resourcenamingtool"
-      version = "1.4.0-beta.1"
-    }
-  }
-}
-```
-
-See [CONTRIBUTING.md](CONTRIBUTING.md#releases) for how releases are cut.
+Open-ended constraints like `~> 2.0` never select a pre-release such as `2.0.0-beta.1`; pin it exactly.
 
 ## Contributing
 
