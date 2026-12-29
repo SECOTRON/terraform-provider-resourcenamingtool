@@ -123,3 +123,12 @@ func TestAccName_errorNamesTheProblem(t *testing.T) {
 		}},
 	})
 }
+
+func TestAccName_nullOverride(t *testing.T) {
+	runName(t, defaults+`
+variable "extra" {
+  type    = map(string)
+  default = null
+}
+`+outputName(`data.resourcenamingtool_context.this.value, var.extra, null`), "rg-payroll-prd-we")
+}

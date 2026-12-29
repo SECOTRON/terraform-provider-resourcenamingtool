@@ -43,6 +43,7 @@ lint:
     - linters: [prettier]
       paths:
         - docs/**
+        - templates/**
 actions:
   disabled:
     - trunk-announce

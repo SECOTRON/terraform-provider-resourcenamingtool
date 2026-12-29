@@ -85,8 +85,9 @@ The short placeholders are gone. Replace each with the form that 1.x used:
 
 ## What behaves differently
 
-- 1.x used the full value when `shortcode` was empty, and the first letter when `char` was empty. 2.0 reports an
-  error instead.
+- When `shortcode` was empty, 1.x used the first three characters of `fullname` for provider defaults, and the
+  full value for call-time parameters. When `char` was empty it used the first letter. 2.0 reports an error
+  instead: set `shortcode` and `char` to the value your names have today.
 - 1.x rejected names shorter than three characters. 2.0 only rejects an empty name.
 - A missing component is an error. Put it in `[...]` if it is optional.
 - [Built-in patterns](built-in-patterns.md) are now active.
