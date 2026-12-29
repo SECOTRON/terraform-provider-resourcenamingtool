@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.0](https://github.com/SECOTRON/terraform-provider-resourcenamingtool/compare/v2.0.0-beta.1...v2.0.0) (2026-12-29)
+
+
+### Documentation
+
+* list 2.x as the supported version ([3272496](https://github.com/SECOTRON/terraform-provider-resourcenamingtool/commit/3272496e5bfd4ba4a5757353eb8ac5ef6d8dc69d))
+
 ## [2.0.0-beta.1](https://github.com/SECOTRON/terraform-provider-resourcenamingtool/compare/v1.4.0...v2.0.0-beta.1) (2026-12-29)
 
 
