@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.0.1](https://github.com/SECOTRON/terraform-provider-resourcenamingtool/compare/v2.0.0...v2.0.1) (2026-12-29)
+
+
+### Documentation
+
+* name the context once with a local in the examples ([9cafc32](https://github.com/SECOTRON/terraform-provider-resourcenamingtool/commit/9cafc32554dfa4d9eed70321b189c25565850d23))
+
+
+### Miscellaneous
+
+* add the Terraform Registry ownership verification file ([8119d1e](https://github.com/SECOTRON/terraform-provider-resourcenamingtool/commit/8119d1eda395010ee496010764bd3a42a13485da))
+
 ## [2.0.0](https://github.com/SECOTRON/terraform-provider-resourcenamingtool/compare/v2.0.0-beta.1...v2.0.0) (2026-12-29)
 
 
