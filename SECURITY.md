@@ -12,7 +12,7 @@
 Please **do not open a public issue** for a security problem. Either:
 
 - use GitHub's [private vulnerability reporting](https://github.com/SECOTRON/terraform-provider-resourcenamingtool/security/advisories/new), or
-- email [thomas@geens.be](mailto:thomas@geens.be).
+- email [support@secotron.eu](mailto:support@secotron.eu).
 
 Please include:
 
